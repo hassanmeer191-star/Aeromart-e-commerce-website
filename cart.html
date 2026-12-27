@@ -1,0 +1,34 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"><title>Cart - AeroMart</title><meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="container">
+    <h2>Your Cart</h2>
+    <div id="cart-table" style="margin-top:12px"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px">
+      <div class="small muted">We accept all major cards</div>
+      <div>
+        <strong>Subtotal: </strong> <span id="subtotal">$0.00</span>
+        <a href="checkout.html" class="btn" style="margin-left:12px">Checkout</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container"><div class="small muted">© 2025 AeroMart</div></div>
+  </footer>
+
+  <script src="products.js"></script>
+  <script src="main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", ()=>{
+      renderHeader();
+      renderCartTable("#cart-table","#subtotal");
+    });
+  </script>
+</body>
+</html>

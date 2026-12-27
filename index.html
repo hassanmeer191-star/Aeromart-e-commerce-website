@@ -1,0 +1,740 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"><title>Products - AeroMart</title><meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body {
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 25%, #7e8ba3 50%, #b8c5d1 75%, #e8f0f8 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      position: relative;
+    }
+    
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(55, 232, 235, 0.15) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    
+    main {
+      position: relative;
+      z-index: 1;
+    }
+    
+    .footer {
+      position: relative;
+      z-index: 1;
+    }
+    
+    /* Typography improvements */
+    body {
+      color: #2c3e50;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    
+    /* Slogan/Tagline */
+    .slogan {
+      color: #ffffff;
+      font-weight: 500;
+      font-size: 20px;
+      margin-bottom: 12px;
+      text-align: center;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      letter-spacing: 0.3px;
+      opacity: 0.95;
+      font-style: italic;
+    }
+    
+    /* Section Headings */
+    h2 {
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 42px;
+      margin-bottom: 20px;
+      letter-spacing: -0.5px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      text-align: center;
+    }
+    
+    /* Category Cards - Fixed Size */
+    .category {
+      background: rgba(255, 255, 255, 0.98) !important;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.3) !important;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(255, 255, 255, 0.3) !important;
+      padding: 14px !important;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: flex !important;
+      flex-direction: column !important;
+      height: 100% !important;
+      min-height: 280px !important;
+    }
+    
+    .category:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.4) !important;
+    }
+    
+    .category strong {
+      color: #1e3c72 !important;
+      font-weight: 600;
+      font-size: 18px;
+      display: block;
+      margin-top: 8px;
+      margin-bottom: 2px;
+    }
+    
+    .category .small,
+    .category .muted {
+      color: #2c3e50 !important;
+      font-size: 14px;
+      opacity: 0.85;
+      line-height: 1.4;
+      margin-bottom: 2px;
+    }
+    
+    .category .price {
+      margin-top: 2px;
+      margin-bottom: 0;
+    }
+    
+    .category img {
+      border-radius: 12px;
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    
+    /* Product Cards - Fixed Size */
+    .card {
+      background: rgba(255, 255, 255, 0.98) !important;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.3) !important;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(255, 255, 255, 0.3) !important;
+      padding: 14px !important;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: flex !important;
+      flex-direction: column !important;
+      height: 100% !important;
+      min-height: 380px !important;
+    }
+    
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.4) !important;
+    }
+    
+    .card h3 {
+      color: #1e3c72 !important;
+      font-weight: 700;
+      font-size: 20px;
+      margin: 8px 0 4px 0;
+      line-height: 1.3;
+      min-height: 40px;
+    }
+    
+    .card .price {
+      color: #1e3c72 !important;
+      font-weight: 700;
+      font-size: 18px;
+      margin: 2px 0;
+    }
+    
+    .card .muted {
+      color: #2c3e50 !important;
+      opacity: 0.85;
+      font-size: 13px;
+      margin-bottom: 2px;
+    }
+    
+    /* Uniform Button Styling - All buttons same size and style */
+    .btn, .btn-ghost, button, .cat, a[class*="btn"], #clear-search {
+      width: 160px !important;
+      height: 44px !important;
+      padding: 0 !important;
+      font-size: 15px !important;
+      font-weight: 600 !important;
+      border-radius: 10px !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      cursor: pointer;
+      border: 2px solid rgba(55, 232, 235, 0.5) !important;
+      background: linear-gradient(135deg, #2a5298 0%, #1e3c72 100%) !important;
+      color: #ffffff !important;
+      box-shadow: 0 6px 20px rgba(30, 60, 114, 0.4) !important;
+      text-decoration: none !important;
+      transition: all 0.3s ease !important;
+      font-family: inherit;
+      box-sizing: border-box;
+    }
+    
+    .btn:hover, .btn-ghost:hover, button:hover, .cat:hover, a[class*="btn"]:hover, #clear-search:hover {
+      background: linear-gradient(135deg, #37e8eb 0%, #2a5298 100%) !important;
+      border-color: rgba(55, 232, 235, 0.8) !important;
+      transform: translateY(-3px) !important;
+      box-shadow: 0 8px 24px rgba(55, 232, 235, 0.5) !important;
+    }
+    
+    .btn:active, .btn-ghost:active, button:active, .cat:active, a[class*="btn"]:active, #clear-search:active {
+      transform: translateY(-1px) !important;
+    }
+    
+    /* Category filter buttons - same style as other buttons */
+    .cat {
+      background: linear-gradient(135deg, #2a5298 0%, #1e3c72 100%) !important;
+      color: #ffffff !important;
+      border: 2px solid rgba(55, 232, 235, 0.5) !important;
+      box-shadow: 0 6px 20px rgba(30, 60, 114, 0.4) !important;
+    }
+    
+    /* Card action buttons - consistent sizing */
+    .card .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 8px;
+    }
+    
+    .card .btn, .card button, .card a.btn {
+      width: 100% !important;
+      height: 44px !important;
+      padding: 0 !important;
+      font-size: 15px !important;
+      font-weight: 600 !important;
+      border-radius: 8px !important;
+      margin: 0 !important;
+      flex-shrink: 0;
+    }
+    
+    /* Product card images - consistent sizing */
+    .card .imgwrap {
+      height: 240px !important;
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    
+    .card .imgwrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    /* Ensure grid items have same height */
+    .grid {
+      display: grid;
+      align-items: stretch;
+    }
+    
+    .grid .category,
+    .grid .card {
+      height: 100%;
+    }
+    
+    /* Category buttons - uniform sizing */
+    .category .btn,
+    .category button,
+    .category a.btn {
+      width: 100% !important;
+      height: 44px !important;
+      padding: 0 !important;
+      font-size: 15px !important;
+      font-weight: 600 !important;
+      border-radius: 8px !important;
+      margin-top: auto !important;
+      flex-shrink: 0;
+    }
+    
+    /* Reduce spacing in category cards */
+    .category > * {
+      margin-bottom: 0;
+    }
+    
+    /* Search bar styling */
+    .search {
+      background: rgba(255, 255, 255, 0.98) !important;
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(55, 232, 235, 0.3) !important;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+      max-width: 700px !important;
+      flex: 1;
+    }
+    
+    .search input {
+      color: #1e3c72 !important;
+      font-size: 15px;
+    }
+    
+    .search input::placeholder {
+      color: #8b9dc3 !important;
+    }
+    
+    /* Header styling - transparent with gradient */
+    .header {
+      background: rgba(30, 60, 114, 0.15) !important;
+      backdrop-filter: blur(15px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    /* AeroMart brand label */
+    .brand > div > div {
+      color: #ffffff !important;
+      font-weight: 700 !important;
+      font-size: 16px !important;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+      letter-spacing: 0.5px;
+    }
+    
+    /* Footer styling */
+    .footer {
+      background: rgba(255, 255, 255, 0.05);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 16px 20px !important;
+      margin-top: 40px;
+    }
+    
+    .footer .container {
+      text-align: center;
+      padding: 0 !important;
+    }
+    
+    .footer .muted,
+    .footer .small {
+      color: rgba(255, 255, 255, 0.9) !important;
+      font-size: 16px !important;
+      font-weight: 500;
+      margin: 0;
+    }
+    
+    /* Container spacing */
+    .container {
+      padding: 20px 20px 32px 20px;
+    }
+    
+    /* Reduce spacing between header and Products label */
+    main h2:first-child {
+      margin-top: 0;
+    }
+    
+    /* Grid spacing */
+    .grid {
+      gap: 20px;
+    }
+    
+    /* Category wrap spacing */
+    #cat-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    /* Quick View Modal Styles */
+    .modal {
+      display: none !important;
+      align-items: center !important;
+      justify-content: center !important;
+      position: fixed !important;
+      inset: 0 !important;
+      background: rgba(0, 0, 0, 0.7) !important;
+      backdrop-filter: blur(5px) !important;
+      z-index: 9999 !important;
+      padding: 20px !important;
+      opacity: 0;
+      transition: opacity 0.3s ease !important;
+    }
+    
+    .modal.open {
+      display: flex !important;
+      opacity: 1 !important;
+    }
+    
+    .quick-view-modal {
+      display: grid !important;
+      grid-template-columns: 1.2fr 1fr !important;
+      grid-template-rows: 1fr !important;
+      gap: 20px !important;
+      max-width: 1000px !important;
+      max-height: 90vh !important;
+      width: 100% !important;
+      background: rgba(255, 255, 255, 0.98) !important;
+      backdrop-filter: blur(10px);
+      border-radius: 16px !important;
+      padding: 20px !important;
+      position: relative !important;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3) !important;
+      margin: 0 auto !important;
+      transform: scale(0.95);
+      transition: transform 0.3s ease !important;
+      overflow-y: auto !important;
+      align-items: stretch !important;
+    }
+    
+    .modal.open .quick-view-modal {
+      transform: scale(1) !important;
+    }
+    
+    .quick-view-left {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      background: #f8f9fa;
+      border-radius: 12px;
+      padding: 20px !important;
+      grid-column: 1;
+      height: 100%;
+      min-height: 750px !important;
+      max-height: 850px !important;
+      width: 100% !important;
+    }
+    
+    .quick-view-left img {
+      width: auto !important;
+      max-width: 100% !important;
+      height: auto !important;
+      max-height: 100% !important;
+      min-height: 750px !important;
+      max-height: 850px !important;
+      object-fit: contain !important;
+      object-position: center center !important;
+      border-radius: 8px;
+      display: block;
+      margin: auto;
+    }
+    
+    .quick-view-right {
+      display: flex !important;
+      flex-direction: column !important;
+      grid-column: 2;
+      gap: 8px !important;
+      height: 100%;
+      align-self: stretch !important;
+    }
+    
+    .quick-view-right h2 {
+      color: #1e3c72 !important;
+      margin: 0 0 4px 0 !important;
+      font-size: 20px !important;
+      font-weight: 700 !important;
+      line-height: 1.3 !important;
+    }
+    
+    .quick-view-right p {
+      line-height: 1.5 !important;
+      color: #2c3e50 !important;
+      font-size: 12px !important;
+      margin: 0 !important;
+    }
+    
+    #qm-desc {
+      line-height: 1.6 !important;
+      color: #2c3e50 !important;
+      font-size: 15px !important;
+      margin: 0 !important;
+      display: -webkit-box;
+      -webkit-line-clamp: 6;
+      line-clamp: 6;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    
+    .modal-close-btn {
+      position: absolute !important;
+      top: 8px !important;
+      right: 8px !important;
+      width: 36px !important;
+      height: 36px !important;
+      border-radius: 50% !important;
+      border: none !important;
+      background: rgba(30, 60, 114, 0.9) !important;
+      color: white !important;
+      cursor: pointer !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      font-size: 22px !important;
+      font-weight: bold !important;
+      z-index: 100 !important;
+      transition: all 0.2s ease !important;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2) !important;
+    }
+    
+    .modal-close-btn:hover {
+      background: rgba(30, 60, 114, 1) !important;
+      transform: scale(1.1) !important;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+    }
+    
+    .color-options {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    
+    .color-option {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      border: 3px solid #ccc;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      padding: 0 !important;
+      margin: 0;
+      background: inherit !important;
+    }
+    
+    /* Override button styles for color options */
+    .color-option,
+    .color-option.btn,
+    .color-option.btn-ghost,
+    button.color-option {
+      background-image: none !important;
+      border: 3px solid #ccc !important;
+      box-shadow: none !important;
+      width: 45px !important;
+      height: 45px !important;
+      border-radius: 50% !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      display: inline-block !important;
+    }
+    
+    /* Ensure color buttons show their actual colors */
+    #qm-colors button,
+    #qm-colors .color-option {
+      background-image: none !important;
+    }
+    
+    .color-option:hover {
+      transform: scale(1.1);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+    
+    .color-option.selected {
+      border-color: #1e3c72 !important;
+      border-width: 4px !important;
+      box-shadow: 0 0 0 3px rgba(30, 60, 114, 0.2) !important;
+    }
+    
+    .qty-selector input {
+      background: white;
+      color: #1e3c72;
+      font-weight: 600;
+    }
+    
+    .qty-selector input:focus {
+      outline: none;
+      border-color: #1e3c72 !important;
+    }
+    
+    @media (max-width: 768px) {
+      .quick-view-modal {
+        grid-template-columns: 1fr !important;
+        max-width: 95% !important;
+        padding: 16px !important;
+        max-height: 90vh !important;
+      }
+      
+      .quick-view-left {
+        grid-column: 1 !important;
+        min-height: 400px !important;
+        max-height: 450px !important;
+      }
+      
+      .quick-view-right {
+        grid-column: 1 !important;
+      }
+      
+      .quick-view-left img {
+        min-height: 400px !important;
+        max-height: 450px !important;
+      }
+    }
+    
+    /* Sales Chart Section */
+    .sales-chart-section {
+      margin-top: 50px;
+      padding: 30px 20px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+    }
+    
+    .sales-chart-section h2 {
+      color: #1e3c72 !important;
+      font-size: 24px;
+      font-weight: 700;
+      margin: 0 0 20px 0;
+      text-align: center;
+    }
+    
+    .chart-wrapper {
+      position: relative;
+      height: 400px;
+      margin-top: 20px;
+    }
+    
+    @media (max-width: 768px) {
+      .chart-wrapper {
+        height: 300px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="container">
+    <p class="slogan">Shop with ease, enjoy the experience! Discover premium fitness products,accessories,clothes and many more at unbeatable prices.</p>
+    <h2>Products</h2>
+    <div id="cat-wrap" style="margin-top:12px"></div>
+    <div id="product-grid" class="grid resp" style="margin-top:18px"></div>
+    
+    <!-- Sales Chart Section -->
+    <div class="sales-chart-section">
+      <h2>📊 Product Sales Analytics</h2>
+      <div class="chart-wrapper">
+        <canvas id="salesChart"></canvas>
+      </div>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="container"><div class="small muted">© 2025 AeroMart</div></div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="products.js"></script>
+  <script src="main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", ()=>{
+      renderHeader();
+      wireFilters("#cat-wrap", "#product-grid");
+      applyFilters("#product-grid");
+      
+      // Initialize sales chart
+      setTimeout(() => {
+        const sortedProducts = [...PRODUCTS].sort((a, b) => (b.sold || 0) - (a.sold || 0));
+        const ctx = document.getElementById("salesChart");
+        if(ctx) {
+          new Chart(ctx.getContext("2d"), {
+            type: "bar",
+            data: {
+              labels: sortedProducts.map(p => p.title.length > 25 ? p.title.substring(0, 25) + "..." : p.title),
+              datasets: [{
+                label: "Units Sold",
+                data: sortedProducts.map(p => p.sold || 0),
+                backgroundColor: sortedProducts.map((p, i) => {
+                  const colors = [
+                    "rgba(30, 60, 114, 0.8)",
+                    "rgba(55, 232, 235, 0.8)",
+                    "rgba(42, 82, 152, 0.8)",
+                    "rgba(126, 139, 163, 0.8)",
+                    "rgba(184, 197, 209, 0.8)",
+                    "rgba(255, 165, 0, 0.8)",
+                    "rgba(46, 125, 50, 0.8)",
+                    "rgba(156, 39, 176, 0.8)",
+                    "rgba(244, 67, 54, 0.8)",
+                    "rgba(33, 150, 243, 0.8)",
+                    "rgba(255, 152, 0, 0.8)",
+                    "rgba(76, 175, 80, 0.8)"
+                  ];
+                  return colors[i % colors.length];
+                }),
+                borderColor: sortedProducts.map((p, i) => {
+                  const colors = [
+                    "rgba(30, 60, 114, 1)",
+                    "rgba(55, 232, 235, 1)",
+                    "rgba(42, 82, 152, 1)",
+                    "rgba(126, 139, 163, 1)",
+                    "rgba(184, 197, 209, 1)",
+                    "rgba(255, 165, 0, 1)",
+                    "rgba(46, 125, 50, 1)",
+                    "rgba(156, 39, 176, 1)",
+                    "rgba(244, 67, 54, 1)",
+                    "rgba(33, 150, 243, 1)",
+                    "rgba(255, 152, 0, 1)",
+                    "rgba(76, 175, 80, 1)"
+                  ];
+                  return colors[i % colors.length];
+                }),
+                borderWidth: 2,
+                borderRadius: 8
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: {
+                  display: true,
+                  position: "top",
+                  labels: {
+                    font: {
+                      size: 12,
+                      weight: "600"
+                    },
+                    color: "#1e3c72"
+                  }
+                },
+                tooltip: {
+                  backgroundColor: "rgba(30, 60, 114, 0.9)",
+                  titleColor: "#fff",
+                  bodyColor: "#fff",
+                  borderColor: "#1e3c72",
+                  borderWidth: 1,
+                  padding: 12,
+                  displayColors: true
+                }
+              },
+              scales: {
+                y: {
+                  beginAtZero: true,
+                  ticks: {
+                    precision: 0,
+                    font: {
+                      size: 11
+                    },
+                    color: "#666"
+                  },
+                  grid: {
+                    color: "rgba(0, 0, 0, 0.05)"
+                  }
+                },
+                x: {
+                  ticks: {
+                    font: {
+                      size: 10
+                    },
+                    color: "#666",
+                    maxRotation: 45,
+                    minRotation: 45
+                  },
+                  grid: {
+                    display: false
+                  }
+                }
+              }
+            }
+          });
+        }
+      }, 100);
+    });
+  </script>
+</body>
+</html>
